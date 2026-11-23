@@ -11,7 +11,8 @@ descriptions with results.
 ## How the skill works
 
 - The chair resolves three fixed default members with `orchestrator_capabilities`: Claude Opus 5.5 on Claude
-  Personal, GPT-6.1 Sol on Codex (OpenAI), and Grok 4.7 on Grok, each at high reasoning effort.
+  Personal and GPT-6.1 Sol on Codex (OpenAI) at high reasoning effort, and Gemini 4 Neon on Kilo2 at xhigh
+  (`{"effort": "xhigh"}`, which Kilo records as the `xhigh` variant).
 - It writes one neutral, self-contained brief and starts all three members in parallel with `delegate_task`.
 - Members may read files, search the web, and fetch pages. They must not change files or external state.
 - The chair compares `git status --porcelain` before and after, then synthesizes a verdict table with agreement,

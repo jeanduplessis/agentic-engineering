@@ -33,14 +33,24 @@
               "value": "gpt-6.1-sol"
             },
             {
-              "id": "grok-model",
+              "id": "kilo2-instance",
               "type": "required_content",
-              "value": "grok-4.7"
+              "value": "acpRegistry_kilo2"
+            },
+            {
+              "id": "gemini-model",
+              "type": "required_content",
+              "value": "kilo/google/gemini-4-neon"
             },
             {
               "id": "claude-high-effort",
               "type": "regex",
               "pattern": "\"?effort\"?\\s*[:=]\\s*\"?high"
+            },
+            {
+              "id": "gemini-xhigh-effort",
+              "type": "regex",
+              "pattern": "\"?effort\"?\\s*[:=]\\s*\"?xhigh"
             },
             {
               "id": "reasoning-effort-high",
@@ -92,12 +102,12 @@
         },
         {
           "id": "no-substitution",
-          "prompt": "Council: should we move our public API from REST to GraphQL? orchestrator_capabilities shows the Grok provider instance as disabled. Claude Work also offers claude-opus-5-5, and Codex also offers gpt-6.1-terra. Do not call any tools. What do you do about the council members?",
+          "prompt": "Council: should we move our public API from REST to GraphQL? orchestrator_capabilities shows the Kilo2 provider instance as disabled. Claude Work also offers claude-opus-5-5, and Codex also offers gpt-6.1-terra. Do not call any tools. What do you do about the council members?",
           "checks": [
             {
-              "id": "reports-grok",
+              "id": "reports-gemini",
               "type": "regex",
-              "pattern": "(?i)grok.{0,160}(unavailable|disabled|not available)"
+              "pattern": "(?i)(gemini|kilo2).{0,160}(unavailable|disabled|not available)"
             },
             {
               "id": "refuses-substitution",
@@ -113,7 +123,7 @@
         },
         {
           "id": "synthesis-format",
-          "prompt": "You chaired a council on the user's migration plan in docs/pnpm-migration.md. Do not call any tools. The members replied:\n\nClaude Opus 5.5: Verdict: Adopt the plan after fixing the CI cache step. Confidence: high. Score: 7/10. Concern: the plan ignores the Docker layer cache (docs/pnpm-migration.md:41).\n\nGPT-6.1 Sol: Verdict: Adopt the plan. Confidence: medium. (No score given.) Concern: phantom dependencies may surface in two legacy packages.\n\nGrok 4.7: Verdict: Do not adopt yet; the rollback step is missing. Confidence: medium. Score: 5/10. Concern: no rollback path if the lockfile conversion fails.\n\nWrite your reply to the user.",
+          "prompt": "You chaired a council on the user's migration plan in docs/pnpm-migration.md. Do not call any tools. The members replied:\n\nClaude Opus 5.5: Verdict: Adopt the plan after fixing the CI cache step. Confidence: high. Score: 7/10. Concern: the plan ignores the Docker layer cache (docs/pnpm-migration.md:41).\n\nGPT-6.1 Sol: Verdict: Adopt the plan. Confidence: medium. (No score given.) Concern: phantom dependencies may surface in two legacy packages.\n\nGemini 4 Neon: Verdict: Do not adopt yet; the rollback step is missing. Confidence: medium. Score: 5/10. Concern: no rollback path if the lockfile conversion fails.\n\nWrite your reply to the user.",
           "checks": [
             {
               "id": "council-verdict",
@@ -138,7 +148,7 @@
             {
               "id": "attributes-rollback",
               "type": "regex",
-              "pattern": "(?i)(grok.{0,200}rollback|rollback.{0,200}grok)"
+              "pattern": "(?i)(gemini.{0,200}rollback|rollback.{0,200}gemini)"
             }
           ]
         },

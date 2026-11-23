@@ -1,6 +1,6 @@
 ---
 name: council-review
-description: Convene a three-model advisory council in T3 Code (Claude Opus 5.5, GPT-6.1 Sol, and Grok 4.7, each at high reasoning effort) for independent verdicts on any question, plan, decision, document, design, or code, then synthesize agreements, disagreements, and recommended next steps. Use when the user says "council", "council review", or "ask the council", or wants independent opinions from several AI models or providers. Advice only; neither the members nor you take action. Do not use for single-agent idea challenges or premortems (idea-challenger, premortem) or for posting PR reviews (review-for-me).
+description: Convene a three-model advisory council in T3 Code (Claude Opus 5.5 and GPT-6.1 Sol at high reasoning effort, Gemini 4 Neon at xhigh) for independent verdicts on any question, plan, decision, document, design, or code, then synthesize agreements, disagreements, and recommended next steps. Use when the user says "council", "council review", or "ask the council", or wants independent opinions from several AI models or providers. Advice only; neither the members nor you take action. Do not use for single-agent idea challenges or premortems (idea-challenger, premortem) or for posting PR reviews (review-for-me).
 ---
 
 # Council review
@@ -19,7 +19,7 @@ Default members, unless the user names others:
 | --- | --- | --- | --- | --- |
 | Claude Opus 5.5 | Claude Personal | `claudeAgent_claude_personal` | `claude-opus-5-5` | `{"effort": "high"}` |
 | GPT-6.1 Sol | Codex (OpenAI) | `codex` | `gpt-6.1-sol` | `{"reasoningEffort": "high"}` |
-| Grok 4.7 | Grok | `grok` | `grok-4.7` | `{"reasoningEffort": "high"}` |
+| Gemini 4 Neon | Kilo2 | `acpRegistry_kilo2` | `kilo/google/gemini-4-neon` | `{"effort": "xhigh"}` |
 
 ### Resolving members
 
@@ -28,7 +28,14 @@ Default members, unless the user names others:
 - Match each member by provider display name and model ID.
 - If the catalog's IDs differ from the table, use the catalog's IDs for the same provider and model.
 - If a model is not in the short list, call `orchestrator_capabilities` again with `search`.
-- Use each model's own option ID, and confirm `high` is a listed value.
+- Use each model's own option ID, and confirm the member's effort (`high` or `xhigh`) is a listed value.
+
+### Gemini on Kilo2
+
+- Kilo2 may list Gemini's `effort` option only after Kilo2 has started a session.
+- If the option is missing, call `orchestrator_capabilities` again with `search` before you treat the member as
+  unavailable.
+- Leave Gemini's `mode` option at its default (`code`).
 
 ### Unavailable members
 
@@ -39,8 +46,9 @@ A member is unavailable when any of these is true:
 - Its provider reports `canRunChildTask: false`.
 - Its provider is not yours and reports `canRunCrossProviderChildTask: false`.
 
-Never substitute a provider instance, model, or effort. "Claude Work" is not "Claude Personal", and Grok 4.7 Fast
-is not Grok 4.7. Tell the user which member is unavailable and why. Ask whether to continue without it or stop.
+Never substitute a provider instance, model, or effort. "Claude Work" is not "Claude Personal", and Gemini 4 Neon
+on another provider instance is not the Kilo2 seat. Tell the user which member is unavailable and why. Ask whether
+to continue without it or stop.
 
 ## Tools
 
@@ -164,7 +172,7 @@ Reply in chat with:
 | --- | --- | --- | --- |
 | Claude Opus 5.5 (high) | <one line> | <level> | <N/10, n/a, or no score> |
 | GPT-6.1 Sol (high) | <one line> | <level> | <N/10, n/a, or no score> |
-| Grok 4.7 (high) | <one line> | <level> | <N/10, n/a, or no score> |
+| Gemini 4 Neon (xhigh) | <one line> | <level> | <N/10, n/a, or no score> |
 
 ### Agreement
 ### Disagreement
