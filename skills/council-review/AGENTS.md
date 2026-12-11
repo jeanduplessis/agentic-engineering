@@ -10,14 +10,15 @@ descriptions with results.
 
 ## How the skill works
 
-- The chair resolves three fixed default members with `orchestrator_capabilities`: Claude Opus 5.5 on Claude
-  Personal and GPT-6.1 Sol on Codex (OpenAI) at high reasoning effort, and Gemini 4 Neon on Kilo2 at xhigh
-  (`{"effort": "xhigh"}`, which Kilo records as the `xhigh` variant).
+- The chair resolves three fixed default members with `orchestrator_capabilities`, all at high reasoning effort:
+  Claude Opus 5.5 on Claude Personal, GPT-6.1 Sol on Codex in fast mode (`{"serviceTier": "priority"}`), and
+  Gemini 4 Neon Fast on Kilo2 (`kilo/google/gemini-4-neon-fast`, `{"effort": "high"}`).
 - It writes one neutral, self-contained brief and starts all three members in parallel with `delegate_task`.
 - Members may read files, search the web, and fetch pages. They must not change files or external state.
 - The chair compares `git status --porcelain` before and after, then synthesizes a verdict table with agreement,
   disagreement, single-member points, next steps, and gaps.
-- Later rounds run only at the user's request, as new `delegate_task` calls.
+- Later rounds run only at the user's request, as new `delegate_task` calls. The user, not the chair, changes the
+  subject between rounds.
 
 ## Safety and behavior contracts
 
@@ -27,7 +28,7 @@ descriptions with results.
 - Never fabricate a member verdict, score, or source. Write `no score` when a member gave none.
 - Use `delegate_task` for every member, including one on the parent's own provider. Do not use native subagents,
   `t3_thread_send`, or new threads.
-- Outside T3 Code, use the harness's own subagent tool only if it can run each exact member model; otherwise stop.
+- Outside T3 Code, use the harness's own subagent tool only if it can run each exact member model with its table options; otherwise stop.
 - Leave `runtimeMode` and `interactionMode` unset. T3 Code says narrow runtime modes wait for human approval rather
   than make a child read-only. Plan interaction mode is untested across the member harnesses.
 

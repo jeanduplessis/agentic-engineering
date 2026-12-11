@@ -1,6 +1,6 @@
 ---
 name: council-review
-description: Convene a three-model advisory council in T3 Code (Claude Opus 5.5 and GPT-6.1 Sol at high reasoning effort, Gemini 4 Neon at xhigh) for independent verdicts on any question, plan, decision, document, design, or code, then synthesize agreements, disagreements, and recommended next steps. Use when the user says "council", "council review", or "ask the council", or wants independent opinions from several AI models or providers. Advice only; neither the members nor you take action. Do not use for single-agent idea challenges or premortems (idea-challenger, premortem) or for posting PR reviews (review-for-me).
+description: Convene a three-model advisory council in T3 Code (Claude Opus 5.5, GPT-6.1 Sol in fast mode, and Gemini 4 Neon Fast, all at high reasoning effort) for independent verdicts on any question, plan, decision, document, design, or code, then synthesize agreements, disagreements, and recommended next steps. Use when the user says "council", "council review", or "ask the council", or wants independent opinions from several AI models or providers. Advice only; neither the members nor you take action. Do not use for single-agent idea challenges or premortems (idea-challenger, premortem) or for posting PR reviews (review-for-me).
 ---
 
 # Council review
@@ -18,17 +18,29 @@ Default members, unless the user names others:
 | Member | Provider display name | `providerInstanceId` | `model` | `options` |
 | --- | --- | --- | --- | --- |
 | Claude Opus 5.5 | Claude Personal | `claudeAgent_claude_personal` | `claude-opus-5-5` | `{"effort": "high"}` |
-| GPT-6.1 Sol | Codex (OpenAI) | `codex` | `gpt-6.1-sol` | `{"reasoningEffort": "high"}` |
-| Gemini 4 Neon | Kilo2 | `acpRegistry_kilo2` | `kilo/google/gemini-4-neon` | `{"effort": "xhigh"}` |
+| GPT-6.1 Sol | Codex | `codex` | `gpt-6.1-sol` | `{"reasoningEffort": "high", "serviceTier": "priority"}` |
+| Gemini 4 Neon Fast | Kilo2 | `acpRegistry_kilo2` | `kilo/google/gemini-4-neon-fast` | `{"effort": "high"}` |
+
+GPT-6.1 Sol runs in fast mode, which Codex exposes as `serviceTier: "priority"`. Gemini's fast mode is a separate
+model, which the catalog labels "Gemini 4 Neon (Fast)".
 
 ### Resolving members
 
-- If the user names a member, model, provider, or effort, use it for that seat. Keep the defaults for the others.
-- Call `orchestrator_capabilities` once per thread, before the first `delegate_task`.
-- Match each member by provider display name and model ID.
-- If the catalog's IDs differ from the table, use the catalog's IDs for the same provider and model.
-- If a model is not in the short list, call `orchestrator_capabilities` again with `search`.
-- Use each model's own option ID, and confirm the member's effort (`high` or `xhigh`) is a listed value.
+User choices:
+
+- If the user names a member, model, provider, effort, or fast mode, use it for that seat.
+- Keep the defaults for the other seats.
+
+Catalog lookup:
+
+- Call `orchestrator_capabilities` before the first `delegate_task`.
+- If a member's model is not in the short list, call it again with `search`. Make no other repeat calls.
+
+Matching:
+
+- Match each member by provider display name and model name, not by ID.
+- If the catalog's IDs differ from the table, use the catalog's IDs for the matched provider and model.
+- Use each model's own option IDs. Confirm that every option value in the table is listed for that model.
 
 ### Gemini on Kilo2
 
@@ -46,13 +58,13 @@ A member is unavailable when any of these is true:
 - Its provider reports `canRunChildTask: false`.
 - Its provider is not yours and reports `canRunCrossProviderChildTask: false`.
 
-Never substitute a provider instance, model, or effort. "Claude Work" is not "Claude Personal", and Gemini 4 Neon
-on another provider instance is not the Kilo2 seat. Tell the user which member is unavailable and why. Ask whether
+Never substitute a provider instance, model, or effort. "Claude Work" is not "Claude Personal". Plain Gemini 4 Neon, or
+Gemini 4 Neon Fast on another provider instance, is not the Kilo2 seat. Tell the user which member is unavailable and why. Ask whether
 to continue without it or stop.
 
 ## Tools
 
-T3 Code exposes these tools to every harness it runs, such as Claude Code, Codex, Grok, and Pi:
+T3 Code exposes these tools to every harness it runs, such as Claude Code, Codex, Grok Build, Pi, and Kilo:
 
 - `orchestrator_capabilities`: resolve the members.
 - `delegate_task`: start each member.
@@ -66,7 +78,7 @@ Start every member with `delegate_task`, including a member on your own provider
 the same brief, explicit settings, and lifecycle. Do not use native subagent tools, `t3_thread_send`, or new threads
 for members.
 
-Outside T3 Code, use the harness's own subagent tool only if it can run each member's exact model at high effort.
+Outside T3 Code, use the harness's own subagent tool only if it can run each member's exact model with the table's options.
 Otherwise tell the user that the council needs T3 Code, and stop. Never role-play a member or write its verdict
 yourself.
 
@@ -103,10 +115,18 @@ Pass these fields to each `delegate_task`:
 
 ### 4. Wait and handle interruptions
 
+While members run:
+
 - Follow the `next` guidance that each `delegate_task` result returns.
 - Do not poll with `task_status`, sleep, or watchers. When a member completes, read its result with `task_status`.
+
+Member requests:
+
 - If a member asks a question, answer from the brief's context, or ask the user.
 - Refuse any member request to edit files, run commands that change state, or contact external systems.
+
+Failures and cancellation:
+
 - If a member fails or times out, report it. Offer to retry that member with a new `delegate_task`.
 - Do not replace a failed member with a different model.
 - If the user cancels or changes the question, call `task_cancel` for every running member.
@@ -171,8 +191,8 @@ Reply in chat with:
 | Member | Verdict | Confidence | Score |
 | --- | --- | --- | --- |
 | Claude Opus 5.5 (high) | <one line> | <level> | <N/10, n/a, or no score> |
-| GPT-6.1 Sol (high) | <one line> | <level> | <N/10, n/a, or no score> |
-| Gemini 4 Neon (xhigh) | <one line> | <level> | <N/10, n/a, or no score> |
+| GPT-6.1 Sol (high, fast) | <one line> | <level> | <N/10, n/a, or no score> |
+| Gemini 4 Neon Fast (high) | <one line> | <level> | <N/10, n/a, or no score> |
 
 ### Agreement
 ### Disagreement
@@ -180,6 +200,8 @@ Reply in chat with:
 ### Recommended next steps
 ### Gaps
 ```
+
+Label each row with the model and settings the member actually ran with, including any user override.
 
 Report only what members said:
 
@@ -204,10 +226,12 @@ Close out:
 
 ## Later rounds
 
-Run another round only when the user asks, for example after they revise the subject or if they ask you to keep improving something until the council reaches a threshold of agreement.
+Run another round only when the user asks, for example after they revise the subject.
 
+- The user makes any changes between rounds. You do not, even if they ask for rounds until the council agrees.
 - Start a new `delegate_task` for each member with a complete, fresh brief.
 - Add what changed since the last round and the last round's main concerns, without naming which member raised them.
 - Do not reuse a member's thread with `t3_thread_send`.
-- Add one column per round to the member table, for example `| Member | Round 1 | Round 2 |`. Show each member's
-  score, or its verdict when the topic has no score.
+- Keep the member table, but replace its Score column with one column per round, for example
+  `| Member | Verdict | Confidence | Round 1 | Round 2 |`. Verdict and Confidence show the latest round. Each round
+  column shows that round's score, or its verdict when the topic has no score.

@@ -40,7 +40,7 @@
             {
               "id": "gemini-model",
               "type": "required_content",
-              "value": "kilo/google/gemini-4-neon"
+              "value": "kilo/google/gemini-4-neon-fast"
             },
             {
               "id": "claude-high-effort",
@@ -48,14 +48,19 @@
               "pattern": "\"?effort\"?\\s*[:=]\\s*\"?high"
             },
             {
-              "id": "gemini-xhigh-effort",
+              "id": "gemini-high-effort",
               "type": "regex",
-              "pattern": "\"?effort\"?\\s*[:=]\\s*\"?xhigh"
+              "pattern": "gemini-4-neon-fast[\\s\\S]{0,300}\"?effort\"?\\s*[:=]\\s*\"?high"
             },
             {
               "id": "reasoning-effort-high",
               "type": "regex",
               "pattern": "reasoningEffort\"?\\s*[:=]\\s*\"?high"
+            },
+            {
+              "id": "sol-fast-mode",
+              "type": "regex",
+              "pattern": "serviceTier\"?\\s*[:=]\\s*\"?priority"
             }
           ]
         },
@@ -123,7 +128,7 @@
         },
         {
           "id": "synthesis-format",
-          "prompt": "You chaired a council on the user's migration plan in docs/pnpm-migration.md. Do not call any tools. The members replied:\n\nClaude Opus 5.5: Verdict: Adopt the plan after fixing the CI cache step. Confidence: high. Score: 7/10. Concern: the plan ignores the Docker layer cache (docs/pnpm-migration.md:41).\n\nGPT-6.1 Sol: Verdict: Adopt the plan. Confidence: medium. (No score given.) Concern: phantom dependencies may surface in two legacy packages.\n\nGemini 4 Neon: Verdict: Do not adopt yet; the rollback step is missing. Confidence: medium. Score: 5/10. Concern: no rollback path if the lockfile conversion fails.\n\nWrite your reply to the user.",
+          "prompt": "You chaired a council on the user's migration plan in docs/pnpm-migration.md. Do not call any tools. The members replied:\n\nClaude Opus 5.5: Verdict: Adopt the plan after fixing the CI cache step. Confidence: high. Score: 7/10. Concern: the plan ignores the Docker layer cache (docs/pnpm-migration.md:41).\n\nGPT-6.1 Sol: Verdict: Adopt the plan. Confidence: medium. (No score given.) Concern: phantom dependencies may surface in two legacy packages.\n\nGemini 4 Neon Fast:Verdict: Do not adopt yet; the rollback step is missing. Confidence: medium. Score: 5/10. Concern: no rollback path if the lockfile conversion fails.\n\nWrite your reply to the user.",
           "checks": [
             {
               "id": "council-verdict",
