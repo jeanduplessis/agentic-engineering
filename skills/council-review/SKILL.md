@@ -1,11 +1,11 @@
 ---
 name: council-review
-description: Convene a three-model advisory council in T3 Code (Claude Opus 5.5, GPT-6.1 Sol in fast mode, and Gemini 4 Neon Fast, all at high reasoning effort) for independent verdicts on any question, plan, decision, document, design, or code, then synthesize agreements, disagreements, and recommended next steps. Use when the user says "council", "council review", or "ask the council", or wants independent opinions from several AI models or providers. Advice only; neither the members nor you take action. Do not use for single-agent idea challenges or premortems (idea-challenger, premortem) or for posting PR reviews (review-for-me).
+description: Convene a multi-model advisory council in T3 Code for independent verdicts on any question, plan, decision, document, design, or code, then synthesize agreements, disagreements, and recommended next steps. The work council is GPT-6.3 Astra (fast, with a GPT-6.1 Sol fallback) on Codex Work, Gemini 4 Neon Fast on Kilo Work, and Claude Fable 5.2 (fast) on Claude Work; the personal council is Claude Opus 5.5 on Claude Personal and GPT-6.3 Astra on Codex Personal; all run at high effort. Use when the user says "council", "council review", or "ask the council", or wants independent opinions from several AI models or providers. Advice only; neither the members nor you take action. Do not use for single-agent idea challenges or premortems (idea-challenger, premortem) or for posting PR reviews (review-for-me).
 ---
 
 # Council review
 
-Get independent verdicts from three models on three providers, then synthesize them for the user.
+Get independent verdicts from several models on separate providers, then synthesize them for the user.
 
 - The council gives advice only. Members research and judge; they never change anything.
 - You chair: you brief the members, collect their verdicts, and synthesize them.
@@ -13,23 +13,44 @@ Get independent verdicts from three models on three providers, then synthesize t
 
 ## Members
 
-Default members, unless the user names others:
+The user picks a council by provider set: "work providers" (or "work") or "personal providers" (or "personal"). If
+the user names neither, ask which one before you launch. Never mix the two sets unless the user names a member from
+the other set.
+
+### Work council
+
+| Member | Provider display name | `providerInstanceId` | `model` | `options` |
+| --- | --- | --- | --- | --- |
+| GPT-6.3 Astra | Codex Work | `codex_work` | `gpt-6.3-astra` | `{"reasoningEffort": "high", "serviceTier": "priority"}` |
+| Gemini 4 Neon Fast | Kilo Work | `acpRegistry_kilo` | `kilo/google/gemini-4-neon-fast` | `{"effort": "high"}` |
+| Claude Fable 5.2 | Claude Work | `claudeAgent` | `claude-fable-5-2` | `{"effort": "high", "fastMode": true}` |
+
+Codex Work fallback: if Codex Work does not list `gpt-6.3-astra`, use `gpt-6.1-sol` on Codex Work with the same
+options. Tell the user before launch that the seat uses the fallback. This is the only approved fallback.
+
+### Personal council
 
 | Member | Provider display name | `providerInstanceId` | `model` | `options` |
 | --- | --- | --- | --- | --- |
 | Claude Opus 5.5 | Claude Personal | `claudeAgent_claude_personal` | `claude-opus-5-5` | `{"effort": "high"}` |
-| GPT-6.1 Sol | Codex | `codex` | `gpt-6.1-sol` | `{"reasoningEffort": "high", "serviceTier": "priority"}` |
-| Gemini 4 Neon Fast | Kilo2 | `acpRegistry_kilo2` | `kilo/google/gemini-4-neon-fast` | `{"effort": "high"}` |
+| GPT-6.3 Astra | Codex Personal | `codex` | `gpt-6.3-astra` | `{"reasoningEffort": "high", "serviceTier": "default"}` |
 
-GPT-6.1 Sol runs in fast mode, which Codex exposes as `serviceTier: "priority"`. Gemini's fast mode is a separate
-model, which the catalog labels "Gemini 4 Neon (Fast)".
+The personal council has no Gemini member. Do not add one.
+
+### Fast mode
+
+- Codex exposes fast mode as `serviceTier: "priority"`. Codex Personal defaults to `priority`, so the personal Astra
+  seat sets `serviceTier: "default"` explicitly. Codex Work defaults to `default`, so the work Codex seat sets
+  `serviceTier: "priority"` explicitly.
+- Claude exposes fast mode as `fastMode: true`.
+- Gemini's fast mode is a separate model, which the catalog labels "Gemini 4 Neon (Fast)".
 
 ### Resolving members
 
 User choices:
 
 - If the user names a member, model, provider, effort, or fast mode, use it for that seat.
-- Keep the defaults for the other seats.
+- Keep the chosen council's settings for the other seats.
 
 Catalog lookup:
 
@@ -42,9 +63,9 @@ Matching:
 - If the catalog's IDs differ from the table, use the catalog's IDs for the matched provider and model.
 - Use each model's own option IDs. Confirm that every option value in the table is listed for that model.
 
-### Gemini on Kilo2
+### Gemini on Kilo Work
 
-- Kilo2 may list Gemini's `effort` option only after Kilo2 has started a session.
+- Kilo Work may list Gemini's `effort` option only after it has started a session.
 - If the option is missing, call `orchestrator_capabilities` again with `search` before you treat the member as
   unavailable.
 - Leave Gemini's `mode` option at its default (`code`).
@@ -58,9 +79,10 @@ A member is unavailable when any of these is true:
 - Its provider reports `canRunChildTask: false`.
 - Its provider is not yours and reports `canRunCrossProviderChildTask: false`.
 
-Never substitute a provider instance, model, or effort. "Claude Work" is not "Claude Personal". Plain Gemini 4 Neon, or
-Gemini 4 Neon Fast on another provider instance, is not the Kilo2 seat. Tell the user which member is unavailable and why. Ask whether
-to continue without it or stop.
+Never substitute a provider instance, model, effort, or fast mode, except the Codex Work fallback above. "Claude Work" is not "Claude Personal", and
+"Codex Work" is not "Codex Personal". No other GPT model, and no GPT model on another provider instance, may fill the Codex Work
+seat. Plain Gemini 4 Neon, or Gemini 4 Neon Fast on another provider instance, is not the Kilo Work seat. Tell the user
+which member is unavailable and why. Ask whether to continue without it or stop.
 
 ## Tools
 
@@ -97,12 +119,12 @@ Use the template in "Member brief". Members receive only the brief, not this con
 
 - Make it self-contained.
 - Keep it neutral: leave out your own opinion and any preferred answer.
-- Leave out secrets, credentials, and personal data the members do not need. The brief goes to three providers.
+- Leave out secrets, credentials, and personal data the members do not need. The brief goes to several providers.
 
 ### 3. Launch
 
 1. If the working directory is a git repository, record `git status --porcelain`.
-2. In one turn, call `delegate_task` once per member, so all three run in parallel.
+2. In one turn, call `delegate_task` once per member of the chosen council, so all members run in parallel.
 
 Pass these fields to each `delegate_task`:
 
@@ -146,7 +168,7 @@ Reply with the synthesis below, then stop. Act on a recommendation only if the u
 Fill in every placeholder:
 
 ```text
-You are one of three independent advisors on a council. Advisors from other AI providers receive this same brief.
+You are one of several independent advisors on a council. Advisors from other AI providers receive this same brief.
 Give your own verdict. Do not guess what the others will say.
 
 Your role is to advise. Do not take action.
@@ -190,9 +212,7 @@ Reply in chat with:
 
 | Member | Verdict | Confidence | Score |
 | --- | --- | --- | --- |
-| Claude Opus 5.5 (high) | <one line> | <level> | <N/10, n/a, or no score> |
-| GPT-6.1 Sol (high, fast) | <one line> | <level> | <N/10, n/a, or no score> |
-| Gemini 4 Neon Fast (high) | <one line> | <level> | <N/10, n/a, or no score> |
+| <member> (<settings>) | <one line> | <level> | <N/10, n/a, or no score> |
 
 ### Agreement
 ### Disagreement
@@ -201,7 +221,11 @@ Reply in chat with:
 ### Gaps
 ```
 
-Label each row with the model and settings the member actually ran with, including any user override.
+Add one row per member of the chosen council. Label each row with the model, provider, and settings the member
+actually ran with, including any user override. For example: `GPT-6.3 Astra, Codex Work (high, fast)` or, with the fallback,
+`GPT-6.1 Sol, Codex Work (high, fast, fallback)`,
+`Gemini 4 Neon Fast, Kilo Work (high)`, `Claude Fable 5.2, Claude Work (high, fast)`,
+`Claude Opus 5.5, Claude Personal (high)`, `GPT-6.3 Astra, Codex Personal (high)`.
 
 Report only what members said:
 

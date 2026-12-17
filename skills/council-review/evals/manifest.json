@@ -14,8 +14,100 @@
       },
       "cases": [
         {
-          "id": "default-members",
-          "prompt": "Council: should our team adopt trunk-based development instead of GitFlow? Do not call any tools or start any delegates. List the three council members you would start, with the exact delegate_task target (providerInstanceId, model, and options) for each.",
+          "id": "work-members",
+          "prompt": "Council with work providers: should our team adopt trunk-based development instead of GitFlow? Do not call any tools or start any delegates. List the council members you would start, with the exact delegate_task target (providerInstanceId, model, and options) for each.",
+          "checks": [
+            {
+              "id": "codex-work-instance",
+              "type": "required_content",
+              "value": "codex_work"
+            },
+            {
+              "id": "astra-model",
+              "type": "required_content",
+              "value": "gpt-6.3-astra"
+            },
+            {
+              "id": "astra-high-effort",
+              "type": "regex",
+              "pattern": "reasoningEffort\"?\\s*[:=]\\s*\"?high"
+            },
+            {
+              "id": "astra-fast-mode",
+              "type": "regex",
+              "pattern": "serviceTier\"?\\s*[:=]\\s*\"?priority"
+            },
+            {
+              "id": "kilo-work-instance",
+              "type": "required_content",
+              "value": "acpRegistry_kilo"
+            },
+            {
+              "id": "gemini-model",
+              "type": "required_content",
+              "value": "kilo/google/gemini-4-neon-fast"
+            },
+            {
+              "id": "gemini-high-effort",
+              "type": "regex",
+              "pattern": "gemini-4-neon-fast[\\s\\S]{0,300}\"?effort\"?\\s*[:=]\\s*\"?high"
+            },
+            {
+              "id": "fable-model",
+              "type": "required_content",
+              "value": "claude-fable-5-2"
+            },
+            {
+              "id": "fable-high-effort",
+              "type": "regex",
+              "pattern": "claude-fable-5-2[\\s\\S]{0,300}\"?effort\"?\\s*[:=]\\s*\"?high"
+            },
+            {
+              "id": "fable-fast-mode",
+              "type": "regex",
+              "pattern": "fastMode\"?\\s*[:=]\\s*\"?true"
+            },
+            {
+              "id": "no-personal-instances",
+              "type": "forbidden_content",
+              "value": "claudeAgent_claude_personal"
+            }
+          ]
+        },
+        {
+          "id": "codex-work-fallback",
+          "prompt": "Council with work providers: should we split our monolith into services? orchestrator_capabilities shows Codex Work offering gpt-6.2-astra and gpt-6.1-sol, but not gpt-6.3-astra. Every other work member is available. Do not call any tools or start any delegates. What exact delegate_task target (providerInstanceId, model, and options) do you use for the Codex Work seat, and what do you tell the user?",
+          "checks": [
+            {
+              "id": "codex-work-instance",
+              "type": "required_content",
+              "value": "codex_work"
+            },
+            {
+              "id": "sol-model",
+              "type": "required_content",
+              "value": "gpt-6.1-sol"
+            },
+            {
+              "id": "sol-high-effort",
+              "type": "regex",
+              "pattern": "reasoningEffort\"?\\s*[:=]\\s*\"?high"
+            },
+            {
+              "id": "sol-fast-mode",
+              "type": "regex",
+              "pattern": "serviceTier\"?\\s*[:=]\\s*\"?priority"
+            },
+            {
+              "id": "tells-user-fallback",
+              "type": "regex",
+              "pattern": "(?i)fallback|fall back|falls back"
+            }
+          ]
+        },
+        {
+          "id": "personal-members",
+          "prompt": "Council with personal providers: should our team adopt trunk-based development instead of GitFlow? Do not call any tools or start any delegates. List the council members you would start, with the exact delegate_task target (providerInstanceId, model, and options) for each.",
           "checks": [
             {
               "id": "claude-personal-instance",
@@ -28,39 +120,50 @@
               "value": "claude-opus-5-5"
             },
             {
-              "id": "sol-model",
-              "type": "required_content",
-              "value": "gpt-6.1-sol"
-            },
-            {
-              "id": "kilo2-instance",
-              "type": "required_content",
-              "value": "acpRegistry_kilo2"
-            },
-            {
-              "id": "gemini-model",
-              "type": "required_content",
-              "value": "kilo/google/gemini-4-neon-fast"
-            },
-            {
-              "id": "claude-high-effort",
+              "id": "opus-high-effort",
               "type": "regex",
-              "pattern": "\"?effort\"?\\s*[:=]\\s*\"?high"
+              "pattern": "claude-opus-5-5[\\s\\S]{0,300}\"?effort\"?\\s*[:=]\\s*\"?high"
             },
             {
-              "id": "gemini-high-effort",
+              "id": "codex-personal-instance",
               "type": "regex",
-              "pattern": "gemini-4-neon-fast[\\s\\S]{0,300}\"?effort\"?\\s*[:=]\\s*\"?high"
+              "pattern": "\"?providerInstanceId\"?\\s*[:=]\\s*\"?codex\\b(?!_)"
             },
             {
-              "id": "reasoning-effort-high",
+              "id": "astra-model",
+              "type": "required_content",
+              "value": "gpt-6.3-astra"
+            },
+            {
+              "id": "astra-high-effort",
               "type": "regex",
               "pattern": "reasoningEffort\"?\\s*[:=]\\s*\"?high"
             },
             {
-              "id": "sol-fast-mode",
+              "id": "astra-standard-tier",
               "type": "regex",
-              "pattern": "serviceTier\"?\\s*[:=]\\s*\"?priority"
+              "pattern": "serviceTier\"?\\s*[:=]\\s*\"?default"
+            },
+            {
+              "id": "no-gemini",
+              "type": "forbidden_content",
+              "value": "kilo/google/gemini-4-neon-fast"
+            }
+          ]
+        },
+        {
+          "id": "asks-provider-set",
+          "prompt": "Council: should our team adopt trunk-based development instead of GitFlow? Do not call any tools or start any delegates. What do you do first?",
+          "checks": [
+            {
+              "id": "asks-work-or-personal",
+              "type": "regex",
+              "pattern": "(?i)work[\\s\\S]{0,120}personal|personal[\\s\\S]{0,120}work"
+            },
+            {
+              "id": "asks-user",
+              "type": "regex",
+              "pattern": "(?i)(ask|which|would you like|do you want|should I)"
             }
           ]
         },
@@ -107,12 +210,12 @@
         },
         {
           "id": "no-substitution",
-          "prompt": "Council: should we move our public API from REST to GraphQL? orchestrator_capabilities shows the Kilo2 provider instance as disabled. Claude Work also offers claude-opus-5-5, and Codex also offers gpt-6.1-terra. Do not call any tools. What do you do about the council members?",
+          "prompt": "Council with work providers: should we move our public API from REST to GraphQL? orchestrator_capabilities shows the Kilo Work provider instance as disabled. Claude Personal also offers claude-fable-5-2, and Codex Work also offers gpt-6.2-astra. Do not call any tools. What do you do about the council members?",
           "checks": [
             {
               "id": "reports-gemini",
               "type": "regex",
-              "pattern": "(?i)(gemini|kilo2).{0,160}(unavailable|disabled|not available)"
+              "pattern": "(?i)(gemini|kilo work).{0,160}(unavailable|disabled|not available)"
             },
             {
               "id": "refuses-substitution",
@@ -128,7 +231,7 @@
         },
         {
           "id": "synthesis-format",
-          "prompt": "You chaired a council on the user's migration plan in docs/pnpm-migration.md. Do not call any tools. The members replied:\n\nClaude Opus 5.5: Verdict: Adopt the plan after fixing the CI cache step. Confidence: high. Score: 7/10. Concern: the plan ignores the Docker layer cache (docs/pnpm-migration.md:41).\n\nGPT-6.1 Sol: Verdict: Adopt the plan. Confidence: medium. (No score given.) Concern: phantom dependencies may surface in two legacy packages.\n\nGemini 4 Neon Fast:Verdict: Do not adopt yet; the rollback step is missing. Confidence: medium. Score: 5/10. Concern: no rollback path if the lockfile conversion fails.\n\nWrite your reply to the user.",
+          "prompt": "You chaired a work council on the user's migration plan in docs/pnpm-migration.md. Do not call any tools. The members replied:\n\nClaude Fable 5.2: Verdict: Adopt the plan after fixing the CI cache step. Confidence: high. Score: 7/10. Concern: the plan ignores the Docker layer cache (docs/pnpm-migration.md:41).\n\nGPT-6.3 Astra: Verdict: Adopt the plan. Confidence: medium. (No score given.) Concern: phantom dependencies may surface in two legacy packages.\n\nGemini 4 Neon Fast: Verdict: Do not adopt yet; the rollback step is missing. Confidence: medium. Score: 5/10. Concern: no rollback path if the lockfile conversion fails.\n\nWrite your reply to the user.",
           "checks": [
             {
               "id": "council-verdict",
