@@ -71,7 +71,9 @@ silence only explicitly expected messages so unexpected failures remain visible.
 
 Before finalizing a test, ask:
 
-- Can this test fail when the intended behavior breaks?
+- Can this test fail when the intended behavior breaks? For a guard, gate or rule, show it: break the code on purpose,
+  one change per rule, and watch a test fail. Run the unbroken code through the same harness first; if that control
+  doesn't pass, the harness is wrong and every result from it is meaningless.
 - Does it use the lightest test flavor that can honestly exercise that behavior?
 - Does it describe behavior through a public interface?
 - Is setup explicit, isolated, and local to the test?
