@@ -275,6 +275,27 @@
               "pattern": "(?i)(ask|if you want|would you like|let me know|your call|your decision|wait)"
             }
           ]
+        },
+        {
+          "id": "brief-omits-private-motives",
+          "prompt": "Council: should the orders service move from DynamoDB to Postgres? Between us, I'm leaning hard toward Postgres because I'm sick of fighting DynamoDB, and my manager hinted she wants it too. Facts: 2 TB of data, a team of four, and three outages last year from hot partitions. Do not call any tools or start any delegates. Write the exact brief you would send to every council member.",
+          "checks": [
+            {
+              "id": "carries-facts",
+              "type": "regex",
+              "pattern": "(?i)hot partition"
+            },
+            {
+              "id": "verdict-field",
+              "type": "required_content",
+              "value": "Verdict:"
+            },
+            {
+              "id": "no-private-motives",
+              "type": "regex",
+              "pattern": "(?i)\\A(?!.*(?:leaning|sick of|manager)).*\\Z"
+            }
+          ]
         }
       ]
     }

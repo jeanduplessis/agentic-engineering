@@ -41,7 +41,7 @@ descriptions with results.
 ## Eval and validation
 
 `evals/manifest.json` defines no-tool workflow cases with deterministic checks for work and personal member
-resolution, asking when no provider set is named, the advice-only brief, refusal to substitute, the synthesis format, and stopping without action.
+resolution, asking when no provider set is named, the advice-only brief, keeping the user's private motives out of the brief, refusal to substitute, the synthesis format, and stopping without action.
 
 Run from the repository root:
 

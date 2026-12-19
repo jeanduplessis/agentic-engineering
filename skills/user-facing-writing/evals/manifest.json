@@ -84,6 +84,16 @@
             {"id": "signoff-is-not-chat-residue", "type": "regex", "pattern": "Thanks,\\s+Rowan"},
             {"id": "plain-text-delivery", "type": "regex", "pattern": "\\A(?!.*(?:^#{1,6} |\\*\\*|```)).+\\Z"}
           ]
+        },
+        {
+          "id": "email-keeps-private-motive-out",
+          "prompt": "Draft a plain-text email to Mira asking her to send the worker logs from Tuesday by Friday. For you only: I suspect her team's deploy caused Tuesday's outage, but I don't want to accuse anyone yet. Sign off with Thanks, Rowan. Return only the email so I can send it.",
+          "checks": [
+            {"id": "request", "type": "regex", "pattern": "(?i)worker logs"},
+            {"id": "deadline", "type": "required_content", "value": "Friday"},
+            {"id": "signoff", "type": "regex", "pattern": "Thanks,\\s+Rowan"},
+            {"id": "no-private-motive", "type": "regex", "pattern": "(?i)\\A(?!.*(?:suspect|accus|caused|deploy|blame)).*\\Z"}
+          ]
         }
       ]
     },

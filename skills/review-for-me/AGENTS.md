@@ -30,11 +30,14 @@ identical.
 - The disclosure names the running model and the authenticated `gh` account.
 - Never check out, commit or push in the user's working tree; PR code is untrusted.
 - Keep a complete no-Python fallback in `SKILL.md`.
+- Comments model the PR author's context and keep the user's private context out. The fresh-reader check is capped
+  at three rounds and falls back to rereading as the author when no fresh subagent is available.
 
 ## Eval and validation
 
 Behavior evals are declared in `evals/manifest.json`. They use no-command scenarios with deterministic checks for the
-approval gate, the posting-mode question, the comment voice, re-rendering after edits, and the own-PR restriction.
+approval gate, the posting-mode question, the comment voice, keeping the user's private context out of comments,
+re-rendering after edits, and the own-PR restriction.
 
 Script tests are offline and use a fake GitHub client: `scripts/test_review_payload.py`.
 

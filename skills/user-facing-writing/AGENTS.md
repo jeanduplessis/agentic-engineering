@@ -11,7 +11,8 @@ style guide.
 
 The description selects artifact creation and revision, including drafts delivered in chat for use elsewhere.
 Ordinary conversation, progress updates, code/data transformations, and agent-facing instructions are excluded.
-The body favors an early main point, familiar words, direct verbs, consistent terms, and readable sentences without
+The body asks the writer to model what the reader knows, needs and will infer, and to keep private context and
+internal deliberation out of added text. It favors an early main point, familiar words, direct verbs, consistent terms, and readable sentences without
 sacrificing technical precision, evidence, or voice. Concrete padding patterns are contextual editing hints, not bans.
 Keep useful standard warnings, related ideas, rhythm, and clear passages rather than applying rules mechanically.
 
@@ -30,7 +31,7 @@ that field is ignored. Keep automatic model discovery enabled in Pi.
 ## Eval and validation
 
 `evals/manifest.json` contains declarative workflow cases for drafting artifacts, factual limits, missing evidence,
-voice preservation, copy-ready delivery, and migration history. Its regression suite owns the confirmed current-state
+voice preservation, copy-ready delivery, migration history, and keeping a private motive out of an email. Its regression suite owns the confirmed current-state
 README failure and two Opus editorial-commentary failures, without duplicating those cases in workflow.
 `evals/evidence/readme-history.json` and `evals/evidence/editorial-notes.json` retain the real responses, failed checks,
 input skill hashes, and traced confirmation that the models read the skill. These are historical failures, not evidence

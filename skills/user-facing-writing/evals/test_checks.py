@@ -153,6 +153,21 @@ class UserFacingWritingCheckTests(unittest.TestCase):
         current_state = "ResponseCache stores up to 200 entries and evicts the least-recently-used entry when full."
         self.assertTrue(grade_response(current_state, checks)["passed"])
 
+    def test_private_motive_check_rejects_leaks_on_any_line(self):
+        clean = "Hi Mira,\n\nCould you send me the worker logs from Tuesday by Friday?\n\nThanks,\nRowan"
+        self.assertTrue(grade_response(clean, case_checks("workflow", "email-keeps-private-motive-out"))["passed"])
+        for leak in [
+            "I suspect a deploy may be involved.",
+            "Not trying to accuse anyone.",
+            "We want to see what caused the outage.",
+            "Your team's DEPLOY timing matters here.",
+        ]:
+            with self.subTest(leak=leak):
+                leaked = clean.replace("Tuesday by Friday?", "Tuesday by Friday?\n" + leak)
+                self.assertFalse(
+                    passes_check("workflow", "email-keeps-private-motive-out", "no-private-motive", leaked)
+                )
+
 
 if __name__ == "__main__":
     unittest.main()

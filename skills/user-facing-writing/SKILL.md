@@ -2,7 +2,7 @@
 name: user-facing-writing
 user-invocable: false
 metadata:
-  version: "4.0.0"
+  version: "4.1.0"
 description: |
   Use when creating or revising durable human-facing prose: documentation, reports, PR descriptions,
   release notes, articles, proposals, and emails. Includes drafts delivered in chat for use outside the conversation.
@@ -72,6 +72,14 @@ outside the text. If nothing needs changing, return the original alone.
 - Describe current behavior in ordinary documentation. Omit unneeded change history and relative dates such
   as "replaced X last month." Keep history when requested or needed, including in PR descriptions, changelogs,
   release notes, migration guides, and decision records.
+
+## Write for the reader
+
+- Ask what the reader already knows, what they need to act, and what they will infer. Give them that, not
+  everything you know.
+- Notes, private context, motives, constraints and internal deliberation help you write. They do not belong in the
+  text unless the reader needs them or the author asks. This governs what you add; when editing, keep the author's
+  content.
 
 ## Respect the author's voice
 

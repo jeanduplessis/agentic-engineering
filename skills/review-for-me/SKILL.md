@@ -109,6 +109,33 @@ If a writing skill such as `user-facing-writing` is available, apply it to the s
 
 The summary covers what you checked and found correct, plus cross-cutting questions that have no line anchor.
 
+Reader: the PR author sees only the PR, its diff and the posted review.
+
+- Ask what the author already knows, what they need to act, and what they will infer, including from tone.
+- What the user told you, such as their reasons, plans and views of people, is private. Use it only to choose and
+  frame comments, unless the user asks you to include it.
+- Leave out your own deliberation, such as confidence debates and dropped findings.
+- Each comment states the concern, why it matters and the answer or action you want. Cut everything else.
+
+### Fresh-reader check
+
+Before rendering, test the drafts on a reader who has only the author's context. If your harness can start a subagent
+with fresh context:
+
+- Give it only the PR title and description, each comment with its diff hunk, and the summary. Do not tell it what you
+  meant.
+- Ask it, for each comment, to restate the concern and the requested action, and to list anything unclear or anything
+  that reveals context the author would not have.
+
+Then loop:
+
+- Revise what it got wrong and check again with a new subagent. Never reuse a reader.
+- Once a round passes, try a shorter wording. Keep it only if the next new reader also passes.
+- Stop after three rounds. Tell the user about any issue still open when you show the render.
+
+If you cannot start a fresh subagent, reread each comment as the author would, with only its diff hunk, and apply the
+same test once.
+
 ## 6. Render and show
 
 ```sh
@@ -170,6 +197,8 @@ If Python 3.8+ is unavailable, do the same steps by hand:
 
 - [ ] Findings were presented and the user replied before drafting.
 - [ ] Every comment asks rather than asserts and carries checkable evidence.
+- [ ] No comment reveals the user's private context or your deliberation.
+- [ ] A fresh reader with only the author's context understood every comment, or you reread as the author.
 - [ ] The user saw the latest full render and approved it.
 - [ ] The user chose Comment, Request changes or Approve.
 - [ ] One review was posted with the approved digest and the disclosure.

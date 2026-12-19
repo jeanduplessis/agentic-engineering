@@ -119,6 +119,11 @@ Use the template in "Member brief". Members receive only the brief, not this con
 
 - Make it self-contained.
 - Keep it neutral: leave out your own opinion and any preferred answer.
+- Model the members. They know only the brief and what they can read. Give every fact they need to judge, then check
+  what the wording will lead them to infer: a preferred answer hinted at by loaded words, option order, or more detail
+  on one option.
+- Include the user's constraints and criteria. Leave out their private motives and your own deliberation unless
+  members need them to judge.
 - Leave out secrets, credentials, and personal data the members do not need. The brief goes to several providers.
 
 ### 3. Launch
