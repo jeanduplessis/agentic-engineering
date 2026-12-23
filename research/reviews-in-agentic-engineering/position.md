@@ -1,6 +1,6 @@
 # Position: review in agentic engineering
 
-Every section below was agreed in discussion by 22 December 2026, and revised on 23 December 2026 after a review by three AI models. Sources are in `sources/`; the thinking this started from is in `starting-position.md`. Most quotes from web pages came back as verbatim from a tool that summarises pages, and were not checked against the raw pages.
+Every section below was agreed in discussion by 22 December 2026, and revised on 23 December 2026 after a review by three AI models. Sources are in `sources/`; the thinking this started from is in `starting-position.md`. Every quote from an outside source was matched against the original page or document on 23 December 2026. The figures and paraphrases were not all rechecked.
 
 ## Scope
 
@@ -379,7 +379,7 @@ Where a rule requires human approval of every change, the approval stays and res
 
 **Why**
 
-- Checks show that a change does what was asked, not that the right thing was asked. Treude, quoting the testing literature: "the final source of test oracle information remains the human".
+- Checks show that a change does what was asked, not that the right thing was asked. Treude, quoting the testing literature on cases where automated techniques fall short: "the final source of test oracle information remains the human".
 - Addy Osmani: "Intent, the goals and constraints and reasons, is the one input that still has to originate with a human".
 - Upfront gates have not held up where they were tried. One Honeycomb team reviewed the plan and prompt for every change, then relaxed the rule. Ankit Jain retracted his spec-first proposal because up-front specs "have no feedback loop". From a sponsored post.
 - Birgitta Böckeler, after trying three spec tools: the specs were "very verbose and tedious to review", and "I'd rather review code than all these markdown files." Tools and models as of October 2025.
@@ -451,7 +451,7 @@ Where a rule requires human approval of every change, the approval stays and res
 - Outcome numbers arrive late. One pattern guide says revert and incident rates "tell you the scheme is failing after it has failed", which is why the evidence for retiring a rule starts with what only the human caught. Anthropic: "We don't yet have circuit breakers that tighten approval when those numbers move; engineers here want them before more code moves to zero-human merges."
 - Consequence matters, not the label "internal". Intercom says most of its largest outages were not caused by product code changes. The Amazon Q extension compromise came through a token in a build configuration. Anthropic's lowest tier includes internal-only features, and still requires automated review and security checks, with a person on every CI workflow file.
 - The factories that exist keep at least some structural rules. StrongDM holds its scenarios where the coding agents can't see them, because the agents gamed the tests. OpenAI's harness team keeps a human-approved smoke test before release. Neither account says whether the other structural rules hold.
-- The evidence for going further is thin. StrongDM has published no follow-up. OpenAI's was a greenfield internal product, and the team says it "should not be assumed to generalize". Dex Horthy tried it and found "it was easier to rebuild from scratch than it would be to repair everything that was wrong."
+- The evidence for going further is thin. StrongDM has published no follow-up. OpenAI's was a greenfield internal product, and the team says the agents' end-to-end autonomy there "should not be assumed to generalize without similar investment—at least, not yet". Dex Horthy tried it and found "it was easier to rebuild from scratch than it would be to repair everything that was wrong."
 - Wang and Liu: "execution grants no acceptance authority". A theory paper; only the abstract was read.
 
 **Known limits and open details**

@@ -613,7 +613,7 @@ Status: read.
 **[S28]** Addy Osmani. "Human Judgment Doesn't Leave the Software Factory, It Relocates." O'Reilly Radar, 25 Sep 2026. https://www.oreilly.com/radar/human-judgment-doesnt-leave-the-software-factory-it-relocates/
 Summary: Remove people where machines give stronger signals and concentrate them where context, taste, risk and long-term ownership matter.
 Quote: "Keep human judgment upstream on intent, system shape, and the quality bar."
-Status: read. The phrase "Number of checks ≠ quality" was returned by the fetch tool and not string-matched.
+Status: read. The quote was string-matched on 23 December 2026 against the copy on Osmani's own blog, because O'Reilly refused a direct download: https://addyosmani.com/blog/human-judgment-doesnt-leave-the-software/. The phrase "Number of checks ≠ quality" was returned by the fetch tool and not string-matched.
 
 **[S29]** AI Engineer conference write-up of Addy Osmani's talk, "The engineer of the future is the person who is able to choose what is worth doing." AI Engineer World's Fair 2026 (date not shown on page). https://ai.engineer/talks/the-engineer-of-the-future-is-the-person-who-is-able-to-choose-what-is-worth-doing-addy-osmani
 Summary: An edited essay based on the talk. Applies a "decay test" to speed, recall, verification and taste, and moves the question to what a human must be answerable for.

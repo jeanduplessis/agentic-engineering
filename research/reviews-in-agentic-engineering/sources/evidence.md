@@ -1015,7 +1015,7 @@ No framework I read says affirmatively that an AI agent's review can stand in fo
 
 ### 9.4 Limits of how this file was made
 
-- Most web pages were read through a fetch tool that summarises with a small model and caps quotations at about 125 characters. Quotes marked "read" from web pages came back from that tool as verbatim. I could not independently confirm each one against the raw page.
+- Most web pages were read through a fetch tool that summarises with a small model and caps quotations at about 125 characters. Quotes marked "read" from web pages came back from that tool as verbatim. I could not independently confirm each one against the raw page. The quotes used in `position.md` and `presentation.md` were matched against the originals on 23 December 2026; the others in these notes were not.
 - PDFs were downloaded and text-extracted locally, and those quotes were copied from the extracted text. Ligatures and line breaks were normalised. Long papers were searched for key passages, not read end to end, so context around a quote may qualify it in ways I did not see.
 - Several sources are dated after mid-2026 and describe products and model versions I had no prior knowledge of. I report them as the pages state them.
 - Search queries were generic. No private or project details were sent to any external service.

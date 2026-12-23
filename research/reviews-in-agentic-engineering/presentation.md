@@ -256,7 +256,7 @@ Review is no longer a person reading a diff. It is a system that produces justif
 **Sources**
 
 - StrongDM, ["Software Factories And The Agentic Moment"](https://factory.strongdm.ai/) (February 2026). No human-written or human-reviewed code, with scenarios held where the coding agents can't see them. No follow-up has been published.
-- OpenAI, ["Harness engineering"](https://openai.com/index/harness-engineering/), and the [Latent Space interview with Ryan Lopopolo](https://swyx.substack.com/p/harness-eng) (April 2026). A greenfield internal product that "should not be assumed to generalize", with a human smoke test before release.
+- OpenAI, ["Harness engineering"](https://openai.com/index/harness-engineering/), and the [Latent Space interview with Ryan Lopopolo](https://swyx.substack.com/p/harness-eng) (April 2026). A greenfield internal product with a human smoke test before release. The team says the agents' end-to-end autonomy there "should not be assumed to generalize without similar investment—at least, not yet".
 - Dex Horthy on the [Heavybit High Leverage podcast](https://www.heavybit.com/library/podcasts/high-leverage/ep-12-the-limits-of-lights-out-coding-with-dexter-horthy). A reversal after trying not to read the code.
 - Dan Shapiro, ["The Five Levels"](https://www.danshapiro.com/blog/2026/01/the-five-levels-from-spicy-autocomplete-to-the-software-factory/) (January 2026). The levels that end in the "dark factory".
 - Wang and Liu, ["Software Engineering in the Agent Era"](https://arxiv.org/abs/2609.04630) (September 2026). "execution grants no acceptance authority". A theory paper; only the abstract was read.
@@ -386,7 +386,7 @@ Both changes are invented, to show the system at work. This is one slide.
 
 **How far to trust them**
 
-- Most web pages were read through a tool that summarises a page and returns short quotes. The quotes in this outline came back from that tool as verbatim, and they were not checked against the raw pages.
+- Most web pages were read through a tool that summarises a page and returns short quotes. The quotes in this outline were matched against the original pages and documents on 23 December 2026. The figures and paraphrases were not all rechecked.
 - Long papers were searched for key passages, not read end to end.
 - Each entry in the notes says whether the source was read, partly read or not verified, and whether its author sells something related.
 - Many of the company accounts come from vendors of the tools they describe: Anthropic, OpenAI, Vanta, GitHub and Aviator.
