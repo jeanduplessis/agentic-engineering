@@ -577,3 +577,8 @@ Per-user caps on open PRs; agent PRs count. Quote (Nicholas Tindle, AutoGPT, as 
 
 **[S70]** Thomas Claburn, "AI agent seemingly tries to shame open source developer for rejected pull request", The Register, 12 February 2026. https://www.theregister.com/2026/02/12/ai_bot_developer_rejected_pull_request/
 The matplotlib incident. Quote (Scott Shambaugh, as quoted): "a first-of-its-kind case study of misaligned AI behavior in the wild". Status: read. Second-hand.
+
+### Tools
+
+**[S71]** TypeSafe, "Introduction", Jev documentation, undated, accessed 23 December 2026. https://docs.typesafe.ai/introduction
+Describes Jev as a fast "System One" model that answers typed questions about a state (choose an option, score on a rubric, true or false) with structured answers, some with a confidence, for code to combine. Quote: "System One models are built to make fast, structured decisions that software can use directly." The page gives no accuracy figures. Status: read. Vendor: TypeSafe sells Jev.

@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- Revised `research/reviews-in-agentic-engineering/` after a council review.
+  - **Minimum, not a limit:** reading code is optional for ordinary changes. It is required only in high-impact domains and for the audit sample, and anyone may do more.
+  - **Approving without strong checks:** when no check the author can't edit covers the main outcome, the approver confirms it themselves and records how.
+  - **Classes that merge without a human:** every class states what it allows, what it must never touch, what its check proves, a size limit, and how a bad merge is noticed and undone. Only a project rated low-consequence may accept weaker evidence; section 2 had allowed it for any class.
+  - **Outside content:** a change goes to a human if its agent read a source the class doesn't list. Dependency upgrades always pass fixed security checks, and security controls must cover stolen accounts before a class opens.
+  - **Agent review:** the minimum is two fresh-session reviews by models at least as capable as the author, with a different model where the team has one. It had required several, all different from the author.
+  - **Accountability:** a change's owner answers for the change. A class owner answers for the class definition, its checks and whether it stays open. Irreversible effects need a second person, except in a project rated low-consequence.
+  - **Retiring rules:** the high-impact rule is retired in two steps, the reading first and the human decision later. Section 9 names four things to measure before retiring any provisional rule, and the project sets the numbers.
+  - **Newer engineers and solo owners:** section 9 adds defaults, marked as untested.
+  - **New sections:** `position.md` says why review has to change, including that the harm from thinner review is not proven. `presentation.md` gains a worked example and ends with a two-part ask: adopt informed sign-off now, and pilot one narrow class.
+  - **Corrected figures:** silent approvals held at about half of pull requests while the median reviewer's roughly doubled, and reverts stayed flat (He et al.). The change-size figure is F1 from bare single-prompt models (Kumar et al.). The 31.7% self-endorsement figure is pooled across eleven models that ranged from 0% to 100% (Reddy et al.). NIST's SSDF lets organisations choose automated analysis.
+  - **Sources:** added the weaker-reviewer and mixed-model evidence to section 5, the 2024–25 date to the complexity studies, and a source record for TypeSafe's Jev.
+
 - Added `research/reviews-in-agentic-engineering/`, a research folder on code review and human judgment in agentic engineering. `position.md` records a position in nine sections: what human judgment is, when a change needs a human, and what replaces reading every diff. `presentation.md` is an outline for presenting it, with the sources behind each section. `sources/` holds the research notes, and `starting-position.md` records the views the work started from. The folder is documentation only: no skill, tool or harness resource changes, and `ae` installs nothing from it.
 
 - Taught three skills to write for the person or agent who receives the message. `review-for-me` now models what the PR author knows and will infer, keeps the user's private context and the agent's deliberation out of comments, and tests drafts on a fresh subagent that sees only the author's context. The check runs up to three rounds, with a new reader each round, and shortens wording while readers still pass. Without subagents, the agent rereads each comment as the author. `user-facing-writing` 4.1.0 adds a "Write for the reader" section: give the reader what they need, and keep notes, motives and deliberation out of added text. `council-review` briefs now check what the wording leads members to infer and leave out the user's private motives. Added one deterministic eval case to each skill and a checker test for the new `user-facing-writing` case.
